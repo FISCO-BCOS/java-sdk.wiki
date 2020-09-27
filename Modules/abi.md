@@ -1,6 +1,20 @@
-# ABI模块
+## ABI模块
 
-## 1.功能
+* 功能
+
+* 重构目标
+
+* 模块关联
+
+* 类图
+
+* 接口
+
+* 示例
+
+  
+
+### 1.功能
 
 提供`Solidity ABI`编解码工具集
 
@@ -9,7 +23,7 @@
   - 函数`methodId`计算
   - 事件`topic`计算
 
-## 2.目标
+### 2.重构目标
 
 1. 完善类型支持
    - 支持完整`ABI`类型,完善对`ABIEncodeV2 struct`类型的支持  
@@ -24,24 +38,22 @@
    - 其他
      - 国密/非国密`hash`接口依赖整理
 
-## 3.模块关联
+### 3.模块关联
 
 `参考 JavaSDK 重构整体架构`
 
-## 4.类图
+### 4.类图
 
 ![image](/Users/Maggie/Documents/Webank/技术资料/JAVASDK重构/pic/abi.png)
 
-## 5.API
+### 5. 接口
 
 支持两种参数形式: 
 
 - Java对象参数
 - 字符串参数
 
-## 6. Java对象参数
-
-最后，我们将ABI Codec和ABICodecJsonWrapper合并成一个类
+我们将ABI Codec和ABICodecJsonWrapper合并成一个类
 
 ```java
 public class ABICodec {
@@ -91,11 +103,11 @@ T[] => List
 T[N] => List
 ```
 
-## 7.字符串类型参数
+
 
 ABI编解码模块可以接受字符串类型的入参数，内部进行类型初始化，对于复杂类型`T[]` `T[N]` `tuple`可以使用`JSON`字符串表示。
 
-## 8.示例
+### 6.示例
 
 示例合约
 

@@ -1,6 +1,13 @@
-# 交易构造与发送
+## 交易构造与发送
 
-## 1. 准备abi和binary文件
+* 准备abi和binary文件
+* 部署并调用合约
+* 3. AssembleTransactionManager 的详细API功能介绍
+
+
+
+### 1. 准备abi和binary文件
+
 控制台提供一个专门的编译合约工具，方便开发者将Solidity合约文件编译生成Java文件和abi、binary文件，具体使用方式[参考这里](../manual/console.html#id10)。
 
 通过运行sol2java.sh脚本，生成的abi和binary文件分别位于contracts/sdk/abi、contracts/sdk/bin目录下（其中，国密版本编译产生的文件位于contracts/sdk/abi/sm和contracts/sdk/bin/sm文件夹下）。可将文件复制到项目的目录下，例如src/main/resources/abi和src/main/resources/bin。
@@ -22,7 +29,7 @@ contract HelloWorld{
 ```
 
 
-## 2. 部署并调用合约
+### 2. 部署并调用合约
 Java SDK提供了基于abi和binary文件来直接部署和调用合约的方式。可以使用AssembleTransactionManager来完成合约操作。
 
 ### 部署合约
@@ -162,7 +169,7 @@ TransactionResponse的数据结构如下：
 }
 ```
 
-## 3. AssembleTransactionManager 的详细API功能介绍
+### 3. AssembleTransactionManager 的详细API功能介绍
 AssembleTransactionManager支持自定义参数发送交易，详细的API功能如下。
 
 - **public void deployOnly(String abi, String bin, List\<Object\> params)：** 传入合约abi、bin和构造函数参数来部署合约，不接收回执结果。

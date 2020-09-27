@@ -1,6 +1,14 @@
-# Utils、RLP、JSON模块重构
+## Utils、RLP、JSON模块重构
 
-## 1. Utils模块
+* Utils模块
+
+* RLP模块
+
+* JSON模块
+
+  
+
+### 1. Utils模块
 
 Utils模块包含简单的工具，对这么模块的重构，只需要做一些简单的清理。
 
@@ -27,7 +35,7 @@ Utils模块包含简单的工具，对这么模块的重构，只需要做一些
 | Version                 | 版本工具     | 移到org.fisco.bcos.sdk.utils |
 | Web3AsyncThreadPoolSize | 异步线程池   | 移到org.fisco.bcos.sdk.utils |
 
-## 2. RLP模块
+### 2. RLP模块
 
 RLP模块的主要作用是，做RLP编解码。
 
@@ -38,7 +46,7 @@ RLP模块的主要作用是，做RLP编解码。
 
 * 类RlpEncoder, RLPDecoder, RlpList, RLpString, RLpType，从org.fisco.bcos.web3j.rlp移动到org.fisco.bcos.sdk.rlp。
 
-## 3. JSON模块
+### 3. JSON模块
 
 JSON模块的主要做用是对与SDK从节点得到的Response信息进行反序列化。它会被多个类调用，如ConnectionCallback、HeatBeatParser、TransactionDecoder等。
 

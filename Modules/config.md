@@ -1,11 +1,20 @@
-# 2. 配置模块
+## 配置模块
 
-Java sdk主要包括五个配置选项，分别是证书配置、网络连接配置、AMOP配置、账户配置以及线程池配置。
+Java sdk主要包括五个配置选项，分别是证
 
- - 证书配置和网络连接是必配项，配置证书信息以及SDK连接的节点信息
-- AMOP配置、账户配置和线程池配置是可选配置项，不配置时使用默认配置值
+* 证书配置 （必须）
 
-### 证书配置
+* 网络连接配置 （必须）
+
+* AMOP配置（可选）
+
+* 账户配置（可选）
+
+* 线程池配置。（可选）
+
+  
+
+### 1. 证书配置
 
 基于安全考虑，java sdk与节点间采用SSL加密通信，目前同时支持非国密SSL连接以及国密SSL连接，`[cryptoMaterial]`配置SSL连接的证书信息，具体包括如下配置项：
 
@@ -32,7 +41,7 @@ certPath = "conf"                           # The certification path
 # enSslKey = "conf/gm/gmensdk.key"          # GM ssl cert file path
 ```
 
-## 网络连接配置
+### 2. 网络连接配置
 
 SDK与FISCO BCOS节点通信，必须配置SDK连接的节点的`IP`和`Port`，`[network]`配置了java sdk连接的节点信息，具体包括如下配置项：
 
@@ -51,11 +60,11 @@ SDK与节点间的网络配置示例如下：
 peers=["127.0.0.1:20200", "127.0.0.1:20201"]    # The peer list to connect
 ```
 
-## AMOP配置
+### 3. AMOP配置
 
 [AMOP](./amop.md)支持私有话题的功能，配置文件中提供了`AMOP`相关配置项于 `[[amop]]`中。
 
-### 私有话题订阅配置
+#### 私有话题订阅配置
 
 AMOP私有话题订阅者需要配置私钥用于进行私有话题认证，具体配置项包括：
 
@@ -73,7 +82,7 @@ AMOP订阅私有话题的配置项示例如下：
 # password = "123456"
 ```
 
-### 私有话题消息发布配置
+#### 私有话题消息发布配置
 
 AMOP私有话题认证成功后，消息发布方可向订阅方发送私有话题消息，发布私有话题消息的配置包括：
 
@@ -89,7 +98,7 @@ AMOP发布私有话题消息的配置示例如下：
 # publicKeys = [ "conf/amop/consumer_public_key_1.pem" ]    # Public keys of the nodes that you want to send AMOP message of this topic to.
 ```
 
-## 账户配置
+### 4. 账户配置
 
 账户配置主要用于设置SDK向节点发交易的账户信息，SDK初始化[client](./api.md)时，默认读取`[account]`配置项加载账户信息，具体如下：
 
@@ -123,7 +132,7 @@ accountFileFormat = "pem"       # The storage format of account file (Default is
 # password = ""                 # The password used to load the account file
 ```
 
-## 线程池配置
+### 5. 线程池配置
 
 为了方便业务根据机器实际负载调整SDK的处理线程，java sdk将其线程配置项暴露在配置中，`[threadPool]`是线程池相关配置，具体包括：
 

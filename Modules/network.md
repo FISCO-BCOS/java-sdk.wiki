@@ -1,6 +1,14 @@
 ## Network模块重构
 
-### 1 模块介绍
+* 模块介绍
+
+* 重构任务
+
+* 重构设计
+
+  
+
+### 1. 模块介绍
 
 已满足的职能：
 
@@ -29,7 +37,7 @@
 
   
 
-### 2 重构任务
+### 2. 重构任务
 
 | 重构任务                                                     | 类型   | 解决方法                                                     |
 | ------------------------------------------------------------ | ------ | ------------------------------------------------------------ |
@@ -39,7 +47,7 @@
 | 能够优雅关闭                                                 | 新需求 | 重构点6: 优雅关闭                                            |
 | 允许同时连接多个组                                           | 新需求 | 见Channel模块重构点2                                         |
 
-### 3 重构设计
+### 3. 重构设计
 
 #### 重构点1: 模块划分更明确，通过接口暴露给别的模块使用。
 
@@ -230,7 +238,7 @@ public class MsgManager implements MsgHandler {
 
    * 三个子类差别不大，只用Message一种数据结构即可。
 * 继承netty的Encoder和Decoder，在网络层完成编解码。
-   
+  
    ![](../pic/newMessage.png)
 
    
@@ -289,10 +297,10 @@ public Response sendToPeerByRuleWithTimeOut(Message out, PeerSelectRule rule, Op
      String target = rule.select(getConnectionInfo());
      asyncSendToPeer(out, target, callback, options);
    }
-   ```
-   
+  ```
+  
    自定义规则，如选择有块高最大的节点：
-   
+  
    ```java
    Class MySelectRule implements PeerSelectRule{
      public String select(List<ConnectionInfo> allConnInfo){
@@ -310,11 +318,11 @@ public Response sendToPeerByRuleWithTimeOut(Message out, PeerSelectRule rule, Op
      }
    }
    ```
-   
+  
    #### 重构点6: 优雅关闭 
-   
+  
    在Network的实现中，新增stop方法。
-   
+  
    ```java
    class NetworkImp implements Network{
      private ConnectionConfig allConnections;
@@ -326,13 +334,13 @@ public Response sendToPeerByRuleWithTimeOut(Message out, PeerSelectRule rule, Op
   }
    }
    ```
-   
+  
    通过调用EventLoopGroup的shutdownGracefully方法，让Netty优雅退出。Netty优雅退出会做三件事情：
-   
+  
    1. 把NIO线程的状态位设置成ST_SHUTTING_DOWN状态，不再处理新的消息（不允许再对外发送消息）；
    2. 退出前的预处理操作：把发送队列中尚未发送或者正在发送的消息发送完、把已经到期或者在退出超时之前到期的定时任务执行完成、把用户注册到NIO线程的退出Hook任务执行完成；
    3. 资源的释放操作：所有Channel的释放、多路复用器的去注册和**关闭**、所有队列和定时任务的清空取消，最后是NIO线程的退出。
-   
+  
    ```java
    class ChannelConnection{
   private EventLoopGroup bossGroup; //负责处理TCP/IP连接
@@ -348,7 +356,7 @@ public Response sendToPeerByRuleWithTimeOut(Message out, PeerSelectRule rule, Op
      }
    }
    ```
-   
+  
    
 
 #### 6.4 接口说明
